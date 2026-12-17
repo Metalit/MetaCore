@@ -1,10 +1,9 @@
 #include "hooks.hpp"
 
 #include "main.hpp"
-#include "types.hpp"
-#include "beatsaber-hook/binary.hpp"
+#include "beatsaber-hook/stringw.hpp"
 
-using namespace MetaCore;
+#include <dlfcn.h>
 
 static void raise_exc_lol() {
     auto parse = i2c::find_method({"System", "Int32"}, {"Parse", {}, {i2c::type_of<StringW>()}});
@@ -34,21 +33,4 @@ AUTO_HOOK_FUNCTION(Abort) {
     auto libc = dlopen("libc.so", RTLD_NOW);
     auto abort_address = dlsym(libc, "abort");
     INSTALL_HOOK(logger, Abort, abort_address);
-}
-
-// hook unity object destruction (OnDestroy and dtors need to be debugged in CT)
-MAKE_HOOK(delete_object_internal_step1, (nullptr), void, char* object) {
-    int instanceId = *(int*) (object + 8);
-    auto destroy = ObjectSignal::onDestroys.find(instanceId);
-    if (destroy != ObjectSignal::onDestroys.end() && destroy->second) {
-        destroy->second();
-        ObjectSignal::onDestroys.erase(destroy);
-    }
-    delete_object_internal_step1(object);
-}
-
-AUTO_HOOK_FUNCTION(delete_object_internal_step1) {
-    // TODO: fix addr (or just remove hook)
-    uintptr_t addr = i2c::binary::base_addr("libunity.so") + 0x8d2898;
-    INSTALL_HOOK(logger, delete_object_internal_step1, (void*) addr);
 }
