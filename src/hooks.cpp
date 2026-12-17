@@ -2,7 +2,7 @@
 
 #include "main.hpp"
 #include "types.hpp"
-#include "beatsaber-hook/shared/binary.hpp"
+#include "beatsaber-hook/binary.hpp"
 
 using namespace MetaCore;
 

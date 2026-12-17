@@ -2,8 +2,8 @@
 
 #include "jtypes.hpp"
 #include "main.hpp"
-#include "beatsaber-hook/shared/exceptions.hpp"
-#include "beatsaber-hook/shared/utils.hpp"
+#include "beatsaber-hook/exceptions.hpp"
+#include "beatsaber-hook/utils.hpp"
 
 #define EXCEPTION_CLEANUP                                          \
     i2c::on_scope_exit exceptionCleanup([env]() {                  \

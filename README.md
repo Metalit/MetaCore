@@ -15,7 +15,7 @@ This is just the general idea for each header file with the general contents to 
 Automatically includes any assets in the top-level `assets` directory of your project into the compiled object file. Use by adding this to your `CMakeLists.txt`:
 
 ```cmake
-include(extern/includes/metacore/shared/assets.cmake)
+include(extern/includes/metacore/assets.cmake)
 ```
 
 ### `assets.hpp`

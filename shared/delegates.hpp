@@ -1,6 +1,6 @@
 #pragma once
 
-#include "custom-types/shared/delegate.hpp"
+#include "custom-types/delegate.hpp"
 
 #include "System/Action.hpp"
 #include "System/Action_1.hpp"

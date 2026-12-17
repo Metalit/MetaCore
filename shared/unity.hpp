@@ -4,8 +4,8 @@
 
 #include <set>
 
-#if __has_include("BSML/shared/Helpers/utilities.hpp")
-#include "BSML/shared/Helpers/utilities.hpp"
+#if __has_include("bsml/Helpers/utilities.hpp")
+#include "bsml/Helpers/utilities.hpp"
 #endif
 
 #include "UnityEngine/GameObject.hpp"
@@ -109,7 +109,7 @@ namespace MetaCore::Engine {
         return ScaleTexture(sprite->texture, width, height, sprite->textureRect);
     }
 
-#if __has_include("BSML/shared/Helpers/utilities.hpp")
+#if __has_include("bsml/Helpers/utilities.hpp")
     /// @brief Scales the texture of a sprite to a new size, using basic interpolation
     /// @param sprite The sprite to modify
     /// @param width The width for the output, or -1 to leave unchanged
