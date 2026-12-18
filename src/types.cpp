@@ -1,6 +1,7 @@
 #include "types.hpp"
 
 #include <queue>
+#include <utility>
 
 DEFINE_TYPE(MetaCore, ObjectSignal);
 DEFINE_TYPE(MetaCore, MainThreadScheduler);
@@ -16,7 +17,7 @@ void MetaCore::ObjectSignal::OnDisable() {
 }
 
 void MetaCore::ObjectSignal::OnDestroy() {
-    auto callback = std::move(onDestroy);
+    auto callback = std::exchange(onDestroy, nullptr);
     if (callback)
         callback();
 }

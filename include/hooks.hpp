@@ -3,12 +3,16 @@
 #include "main.hpp"
 #include "beatsaber-hook/hooking.hpp"
 
+#include <functional>
+
 class Hooks {
    private:
     static inline std::vector<void (*)()> installFuncs;
 
    public:
     static inline void AddInstallFunc(void (*installFunc)()) { installFuncs.push_back(installFunc); }
+
+    static bool RegisterDestroy(int instanceId, std::function<void()>& callback);
 
     static inline void Install() {
         logger.info("Installing hooks...");

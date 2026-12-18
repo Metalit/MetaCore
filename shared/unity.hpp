@@ -154,7 +154,8 @@ namespace MetaCore::Engine {
     /// @param callback The callback to run when the object is disabled
     /// @param once If the callback should only run once then be removed
     METACORE_EXPORT void SetOnDisable(TransformWrapper object, std::function<void()> callback, bool once = false);
-    /// @brief Sets a function to be run when a given object is destroyed (via Unity's OnDestroy callback)
+    /// @brief Sets a function to be run when a given object is destroyed.
+    /// @note On unknown Unity builds the OnDestroy fallback requires prior activation.
     /// @param object The object to attach the callback to
     /// @param callback The callback to run when the object is destroyed
     METACORE_EXPORT void SetOnDestroy(TransformWrapper object, std::function<void()> callback);
