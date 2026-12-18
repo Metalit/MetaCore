@@ -1,7 +1,9 @@
 #pragma once
 
 #include "main.hpp"
-#include "beatsaber-hook/shared/hooking.hpp"
+#include "beatsaber-hook/hooking.hpp"
+
+#include <functional>
 
 class Hooks {
    private:
@@ -9,6 +11,8 @@ class Hooks {
 
    public:
     static inline void AddInstallFunc(void (*installFunc)()) { installFuncs.push_back(installFunc); }
+
+    static bool RegisterDestroy(int instanceId, std::function<void()>& callback);
 
     static inline void Install() {
         logger.info("Installing hooks...");

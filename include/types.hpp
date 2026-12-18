@@ -1,6 +1,6 @@
 #pragma once
 
-#include "custom-types/shared/macros.hpp"
+#include "custom-types/macros.hpp"
 
 #include "UnityEngine/MonoBehaviour.hpp"
 
@@ -9,12 +9,12 @@ DECLARE_CLASS_CODEGEN(MetaCore, ObjectSignal, UnityEngine::MonoBehaviour) {
 
     DECLARE_INSTANCE_METHOD(void, OnEnable);
     DECLARE_INSTANCE_METHOD(void, OnDisable);
+    DECLARE_INSTANCE_METHOD(void, OnDestroy);
 
    public:
     std::function<void()> onEnable = nullptr;
     std::function<void()> onDisable = nullptr;
-
-    static std::unordered_map<int, std::function<void()>> onDestroys;
+    std::function<void()> onDestroy = nullptr;
 };
 
 DECLARE_CLASS_CODEGEN(MetaCore, MainThreadScheduler, UnityEngine::MonoBehaviour) {

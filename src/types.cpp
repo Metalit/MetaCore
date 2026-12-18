@@ -1,11 +1,10 @@
 #include "types.hpp"
 
 #include <queue>
+#include <utility>
 
 DEFINE_TYPE(MetaCore, ObjectSignal);
 DEFINE_TYPE(MetaCore, MainThreadScheduler);
-
-std::unordered_map<int, std::function<void()>> MetaCore::ObjectSignal::onDestroys;
 
 void MetaCore::ObjectSignal::OnEnable() {
     if (onEnable)
@@ -15,6 +14,12 @@ void MetaCore::ObjectSignal::OnEnable() {
 void MetaCore::ObjectSignal::OnDisable() {
     if (onDisable)
         onDisable();
+}
+
+void MetaCore::ObjectSignal::OnDestroy() {
+    auto callback = std::exchange(onDestroy, nullptr);
+    if (callback)
+        callback();
 }
 
 static std::mutex callbacksMutex;

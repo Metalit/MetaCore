@@ -1,5 +1,6 @@
 #include "unity.hpp"
 
+#include "hooks.hpp"
 #include "main.hpp"
 #include "operators.hpp"
 #include "types.hpp"
@@ -186,7 +187,8 @@ void MetaCore::Engine::SetOnDisable(TransformWrapper object, std::function<void(
 }
 
 void MetaCore::Engine::SetOnDestroy(TransformWrapper object, std::function<void()> callback) {
-    ObjectSignal::onDestroys[object->gameObject->GetInstanceID()] = callback;
+    if (!Hooks::RegisterDestroy(object->gameObject->GetInstanceID(), callback))
+        GetOrAddComponent<ObjectSignal*>(object)->onDestroy = std::move(callback);
 }
 
 void MetaCore::Engine::ScheduleOnUpdate(std::function<void()> callback) {
