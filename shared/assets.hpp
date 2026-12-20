@@ -35,9 +35,8 @@ struct IncludedAsset {
 #include "bsml/Helpers/utilities.hpp"
 
 #define PNG_TEXTURE(name) \
-    BSML::Utilities::LoadTextureRaw(static_cast<ArrayW<uint8_t>>(IncludedAssets::name##_png))
-#endif
+    BSML::Utilities::LoadTextureRaw(static_cast<ArrayW<uint8_t>>(name##_png))
 
 #define PNG_SPRITE(name) \
-    BSML::Utilities::LoadSpriteRaw(static_cast<ArrayW<uint8_t>>(IncludedAssets::name##_png))
+    BSML::Utilities::LoadSpriteRaw(static_cast<ArrayW<uint8_t>>(name##_png))
 #endif

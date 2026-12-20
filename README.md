@@ -12,10 +12,16 @@ This is just the general idea for each header file with the general contents to 
 
 ### `assets.cmake`
 
-Automatically includes any assets in the top-level `assets` directory of your project into the compiled object file. Use by adding this to your `CMakeLists.txt`:
+Includes any assets in a directory of your project into the compiled object file, and generates a header to access them. Use by adding this to your `CMakeLists.txt`, with all arguments optional:
 
 ```cmake
 include(extern/includes/metacore/assets.cmake)
+add_included_assets(
+    TARGET ${COMPILE_ID}        # target to link the assets into
+    DIRECTORY assets            # directory containing the assets
+    HEADER include/assets.hpp   # path of the generated header
+    NAMESPACE Assets            # root namespace of the generated header
+)
 ```
 
 ### `assets.hpp`
