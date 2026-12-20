@@ -4,6 +4,8 @@
   "version": "2.0.7",
   "additionalData": {
     "description": "Generic utilities for mod developers",
+    "author": "Metalit",
+    "license": "MIT",
     "url": "https://github.com/Metalit/MetaCore"
   },
   "workspace": {
