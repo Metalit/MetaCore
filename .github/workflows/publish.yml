@@ -43,7 +43,7 @@ jobs:
           for lib in *.so; do mv "$lib" "debug_$lib"; done
 
       # QPM2 (action) adds the QMOD, release library and QPKG
-      - name: Upload debug library to draft release
+      - name: Create draft release
         uses: softprops/action-gh-release@v3.0.5
         with:
           name: ${{ inputs.release_message }}
