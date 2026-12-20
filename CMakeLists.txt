@@ -40,6 +40,7 @@ add_compile_options(
     "-ffile-prefix-map=${ANDROID_TOOLCHAIN_ROOT}/=/ndk/"
     "-ffile-compilation-dir=."
     "-ffile-reproducible"
+    "-fno-ident"
 )
 
 # Define the code directories
