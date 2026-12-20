@@ -187,7 +187,7 @@ void MetaCore::Engine::SetOnDisable(TransformWrapper object, std::function<void(
 }
 
 void MetaCore::Engine::SetOnDestroy(TransformWrapper object, std::function<void()> callback) {
-    if (!Hooks::RegisterDestroy(object->gameObject->GetInstanceID(), callback))
+    if (!RegisterDestroy(object->gameObject->GetInstanceID(), callback))
         GetOrAddComponent<ObjectSignal*>(object)->onDestroy = std::move(callback);
 }
 

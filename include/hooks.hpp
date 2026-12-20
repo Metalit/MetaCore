@@ -12,8 +12,6 @@ class Hooks {
    public:
     static inline void AddInstallFunc(void (*installFunc)()) { installFuncs.push_back(installFunc); }
 
-    static bool RegisterDestroy(int instanceId, std::function<void()>& callback);
-
     static inline void Install() {
         logger.info("Installing hooks...");
         for (auto& func : installFuncs)
@@ -21,6 +19,8 @@ class Hooks {
         logger.info("Installed all hooks!");
     }
 };
+
+bool RegisterDestroy(int instanceId, std::function<void()>& callback);
 
 #define AUTO_HOOK_FUNCTION(name_)                                        \
     namespace {                                                          \

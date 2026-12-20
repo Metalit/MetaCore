@@ -17,8 +17,7 @@ void MetaCore::ObjectSignal::OnDisable() {
 }
 
 void MetaCore::ObjectSignal::OnDestroy() {
-    auto callback = std::exchange(onDestroy, nullptr);
-    if (callback)
+    if (auto callback = std::exchange(onDestroy, nullptr))
         callback();
 }
 
