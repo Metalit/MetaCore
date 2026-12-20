@@ -26,14 +26,21 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
 
 # Set compiler options
 set(CMAKE_INTERPROCEDURAL_OPTIMIZATION TRUE)
+set(CMAKE_CXX_COMPILE_OPTIONS_IPO "-flto=full")
+set(CMAKE_C_COMPILE_OPTIONS_IPO "-flto=full")
 add_compile_options(-frtti -fexceptions -fvisibility=hidden -O3)
 
 # Expose mod metadata as compile definitions
 add_compile_definitions(VERSION="${MOD_VERSION}")
 add_compile_definitions(MOD_ID="${MOD_ID}")
 
-# Make __FILE__ macros relative to the source folder instead of absolute
-add_compile_options("-fmacro-prefix-map=${CMAKE_CURRENT_SOURCE_DIR}/=")
+# Remove all non-relative file path info from the build, including the debug build so the build id isn't dependent on it
+add_compile_options(
+    "-ffile-prefix-map=${CMAKE_CURRENT_SOURCE_DIR}/="
+    "-ffile-prefix-map=${ANDROID_TOOLCHAIN_ROOT}/=/ndk/"
+    "-ffile-compilation-dir=."
+    "-ffile-reproducible"
+)
 
 # Define the code directories
 set(SOURCE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/src)
