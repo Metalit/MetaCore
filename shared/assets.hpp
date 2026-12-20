@@ -1,7 +1,7 @@
 #pragma once
 
-#include "beatsaber-hook/shared/arrayw.hpp"
-#include "beatsaber-hook/shared/types.hpp"
+#include "beatsaber-hook/arrayw.hpp"
+#include "beatsaber-hook/types.hpp"
 
 /// @brief A struct that holds references to an asset and provides accessors to its data
 struct IncludedAsset {
@@ -31,8 +31,8 @@ struct IncludedAsset {
     Array<uint8_t>* const array;
 };
 
-#if __has_include("bsml/shared/Helpers/utilities.hpp")
-#include "bsml/shared/Helpers/utilities.hpp"
+#if __has_include("bsml/Helpers/utilities.hpp")
+#include "bsml/Helpers/utilities.hpp"
 
 #define PNG_TEXTURE(name) \
     BSML::Utilities::LoadTextureRaw(static_cast<ArrayW<uint8_t>>(IncludedAssets::name##_png))

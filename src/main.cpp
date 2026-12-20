@@ -3,7 +3,7 @@
 #include "export.h"
 #include "hooks.hpp"
 #include "types.hpp"
-#include "scotland2/shared/modloader.h"
+#include "scotland2/modloader.h"
 
 #include "UnityEngine/GameObject.hpp"
 

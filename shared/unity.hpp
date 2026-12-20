@@ -4,8 +4,8 @@
 
 #include <set>
 
-#if __has_include("BSML/shared/Helpers/utilities.hpp")
-#include "BSML/shared/Helpers/utilities.hpp"
+#if __has_include("bsml/Helpers/utilities.hpp")
+#include "bsml/Helpers/utilities.hpp"
 #endif
 
 #include "UnityEngine/GameObject.hpp"
@@ -109,7 +109,7 @@ namespace MetaCore::Engine {
         return ScaleTexture(sprite->texture, width, height, sprite->textureRect);
     }
 
-#if __has_include("BSML/shared/Helpers/utilities.hpp")
+#if __has_include("bsml/Helpers/utilities.hpp")
     /// @brief Scales the texture of a sprite to a new size, using basic interpolation
     /// @param sprite The sprite to modify
     /// @param width The width for the output, or -1 to leave unchanged
@@ -154,7 +154,8 @@ namespace MetaCore::Engine {
     /// @param callback The callback to run when the object is disabled
     /// @param once If the callback should only run once then be removed
     METACORE_EXPORT void SetOnDisable(TransformWrapper object, std::function<void()> callback, bool once = false);
-    /// @brief Sets a function to be run when a given object is destroyed (via Unity's OnDestroy callback)
+    /// @brief Sets a function to be run when a given object is destroyed.
+    /// @note On unknown Unity builds the OnDestroy fallback requires prior activation.
     /// @param object The object to attach the callback to
     /// @param callback The callback to run when the object is destroyed
     METACORE_EXPORT void SetOnDestroy(TransformWrapper object, std::function<void()> callback);
