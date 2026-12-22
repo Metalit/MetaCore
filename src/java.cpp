@@ -142,9 +142,9 @@ jclass MetaCore::Java::LoadClass(JNIEnv* env, std::string name, std::string_view
 
     auto dexBuffer = env->NewDirectByteBuffer((void*) dexBytes.data(), dexBytes.length() - 1);
 
-    auto baseClassLoader = RunMethod<jobject>(
-        env, {GetClass(env, {"java/lang/Class"}), GetClass(env, {"java/lang/Class"})}, {"getClassLoader", "()Ljava/lang/ClassLoader;"}
-    );
+    auto application =
+        RunMethod<jobject>(env, {GetClass(env, {"android/app/ActivityThread"})}, {"currentApplication", "()Landroid/app/Application;"});
+    auto baseClassLoader = RunMethod<jobject>(env, application, {"getClassLoader", "()Ljava/lang/ClassLoader;"});
 
     auto classLoader =
         NewObject(env, {"dalvik/system/InMemoryDexClassLoader"}, "(Ljava/nio/ByteBuffer;Ljava/lang/ClassLoader;)V", dexBuffer, baseClassLoader);
