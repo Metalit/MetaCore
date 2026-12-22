@@ -51,10 +51,6 @@
       "versionRange": "^4.8.1",
       "qmod": "required"
     },
-    "flamingo": {
-      "versionRange": "^1.3.3",
-      "qmod": "required"
-    },
     "beatsaber-hook": {
       "versionRange": "^10.0.0",
       "qmod": "required"
@@ -62,10 +58,6 @@
     "bs-cordl": {
       "versionRange": "^4700.0.0",
       "qmod": "none"
-    },
-    "custom-types": {
-      "versionRange": "^1.1.0",
-      "qmod": "required"
     }
   },
   "devDependencies": {
@@ -76,6 +68,10 @@
     "scotland2": {
       "versionRange": "^0.1.10",
       "qmod": "none"
+    },
+    "custom-types": {
+      "versionRange": "^1.1.0",
+      "qmod": "required"
     }
   },
   "dependenciesDirectory": "extern",
